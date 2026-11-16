@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UH Sugar Land Student Center student website project">
+  <title>Home | UH Sugar Land Student Center</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">UH</span>
+      <span class="brand-text">Sugar Land Student Center<small>Student-focused campus support</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="site-nav" id="mainNav" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="FAQ.html" >FAQ</a></li>
+        <li><a class="nav-cta" href="roombooking.html" >Room Booking</a></li>
+        <li><a href="reference.html" >References</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main-content">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Welcome to UH Sugar Land</p>
+        <h1>A student center designed around your day.</h1>
+        <p class="lead">Find study spaces, get quick answers, and prepare a room reservation without digging through multiple campus systems.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="roombooking.html">Book a Room</a>
+          <a class="button secondary" href="FAQ.html">View FAQs</a>
+        </div>
+        <div class="stat-row" aria-label="Student center highlights">
+          <div class="stat"><strong>5</strong><span>study rooms</span></div>
+          <div class="stat"><strong>1</strong><span>simple booking form</span></div>
+          <div class="stat"><strong>Mobile</strong><span>friendly design</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="student-center.svg" alt="Original illustration of the UH Sugar Land Student Center">
+        <figcaption>Concept illustration created for this course project.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Featured information</p>
+      <h2>Everything important, without the scavenger hunt.</h2>
+      <div class="cards">
+        <article class="card"><div class="icon">01</div><h3>Study Spaces</h3><p>Choose from five clearly labeled rooms with simple capacity and feature notes.</p></article>
+        <article class="card"><div class="icon">02</div><h3>Student Resources</h3><p>Get quick answers about room use, booking rules, and where to go when you need help.</p></article>
+        <article class="card"><div class="icon">03</div><h3>Easy Booking</h3><p>Use one short form with front-end validation before the backend availability system is added.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Quick help</p>
+        <h2>Built for busy students.</h2>
+        <p>The site uses plain language, consistent navigation, readable spacing, and large tap targets so students can move from a question to a booking request quickly.</p>
+        <div class="callout"><strong>Need a room?</strong><br>Review the five room options, complete the booking form, and receive immediate front-end validation feedback.</div>
+      </div>
+      <div class="contact-box" id="developer-contact">
+        <p class="eyebrow" style="color:#fda4af">Developer Contact</p>
+        <h2>Derryn Danso Beniako</h2>
+        <p>Student developer for the CIS 2336 UH Sugar Land Student Center project.</p>
+        <p><strong>UH Email:</strong> <a href="mailto:ddbeniak@cougarnet.uh.edu">ddbeniak@cougarnet.uh.edu</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><strong>UH Sugar Land Student Center</strong><br><span>Front-end course project · <span class="current-year"></span></span></div>
+    <nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="FAQ.html">FAQ</a><a href="roombooking.html">Room Booking</a><a href="reference.html">References</a></nav>
+  </div>
+</footer>
+</body>
+</html>

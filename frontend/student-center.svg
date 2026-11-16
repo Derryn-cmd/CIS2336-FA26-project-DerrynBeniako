@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+<title id="title">UH Sugar Land Student Center illustration</title>
+<desc id="desc">An original illustration of a modern student center with study areas and students.</desc>
+<rect width="900" height="620" fill="#f3f4f6"/>
+<rect x="95" y="110" width="710" height="390" rx="28" fill="#ffffff" stroke="#d1d5db" stroke-width="5"/>
+<rect x="95" y="110" width="710" height="80" rx="28" fill="#c8102e"/>
+<rect x="95" y="160" width="710" height="30" fill="#c8102e"/>
+<text x="450" y="160" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="34" font-weight="700">UH SUGAR LAND</text>
+<rect x="150" y="235" width="250" height="175" rx="12" fill="#eef2f7"/>
+<rect x="500" y="235" width="250" height="175" rx="12" fill="#eef2f7"/>
+<rect x="420" y="235" width="60" height="265" fill="#1f2937"/>
+<rect x="435" y="280" width="30" height="55" rx="4" fill="#ffffff"/>
+<circle cx="260" cy="310" r="35" fill="#c8102e" opacity=".9"/>
+<circle cx="640" cy="310" r="35" fill="#c8102e" opacity=".9"/>
+<rect x="200" y="360" width="120" height="18" rx="9" fill="#1f2937"/>
+<rect x="580" y="360" width="120" height="18" rx="9" fill="#1f2937"/>
+<circle cx="195" cy="465" r="24" fill="#f1c8b1"/>
+<rect x="170" y="490" width="50" height="70" rx="20" fill="#1f2937"/>
+<circle cx="705" cy="465" r="24" fill="#f1c8b1"/>
+<rect x="680" y="490" width="50" height="70" rx="20" fill="#c8102e"/>
+<rect x="0" y="560" width="900" height="60" fill="#dfe4ea"/>
+<text x="450" y="603" text-anchor="middle" fill="#6b7280" font-family="Arial, sans-serif" font-size="20">Original project illustration</text>
+</svg>
