@@ -52,7 +52,6 @@ function setupBookingForm() {
   }
 
   form.addEventListener("submit", function (event) {
-    event.preventDefault();
     clearErrors();
 
     var name = document.getElementById("name").value.trim();
@@ -99,14 +98,26 @@ function setupBookingForm() {
     }
 
     if (!valid) {
+      event.preventDefault();
       showFeedback("Please correct the highlighted fields before checking availability.", "error");
       return;
     }
 
-    showFeedback(
-      "Front-end validation passed for " + room + " on " + date + ". Final availability will be confirmed by the Node.js/Express server in the backend phase.",
-      "success"
-    );
+    // Valid forms continue to the server using a normal POST request.
+  });
+
+  document.getElementById("checkAvailability").addEventListener("click", async function () {
+    var query = new URLSearchParams();
+    ["room", "date", "startTime", "endTime"].forEach(function (field) {
+      query.set(field, document.getElementById(field).value);
+    });
+    try {
+      var response = await fetch("/api/availability?" + query.toString());
+      var result = await response.json();
+      showFeedback(result.message, result.available ? "success" : "error");
+    } catch (error) {
+      showFeedback("Cannot reach the booking server. Start the Node.js server and try again.", "error");
+    }
   });
 
   form.addEventListener("reset", function () {
@@ -129,7 +140,7 @@ function isValidUhEmail(email) {
     return false;
   }
 
-  return parts[1].toLowerCase().indexOf("uh.edu") !== -1 || parts[1].toLowerCase().indexOf("cougarnet.uh.edu") !== -1;
+  return /^[^\s@]+@(?:[a-z0-9-]+\.)*uh\.edu$/i.test(email);
 }
 
 function showError(fieldId, message) {

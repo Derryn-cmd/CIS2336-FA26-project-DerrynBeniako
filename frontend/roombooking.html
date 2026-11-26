@@ -28,7 +28,7 @@
   </div>
 </header>
 <main id="main-content">
-  <section class="page-hero"><div class="container"><p class="eyebrow">Plan your visit</p><h1>Room Booking</h1><p class="lead">Choose a room and complete the form. This phase validates the request in the browser; the backend will confirm real availability later.</p></div></section>
+  <section class="page-hero"><div class="container"><p class="eyebrow">Plan your visit</p><h1>Room Booking</h1><p class="lead">Choose a room and complete the form. Check availability and submit your reservation. The server verifies each booking.</p></div></section>
   <section class="section"><div class="container room-grid">
     <div>
       <p class="eyebrow">Five room options</p><h2>Choose the space that fits.</h2>
@@ -39,10 +39,10 @@
         <article class="room-card"><strong>Study Room D</strong><div class="room-meta">Capacity 8 · Large table · Project meetings</div></article>
         <article class="room-card"><strong>Study Room E</strong><div class="room-meta">Capacity 6 · Display screen · Collaboration</div></article>
       </div>
-      <div class="callout" style="margin-top:1rem"><strong>Availability note:</strong> Final room availability will be determined by the Node.js/Express backend in the next phase.</div>
+      <div class="callout" style="margin-top:1rem"><strong>Availability note:</strong> Availability is checked by the server. Checking alone does not reserve a room.</div>
     </div>
 
-    <form class="booking-form" id="bookingForm" novalidate>
+    <form class="booking-form" id="bookingForm" method="post" action="/booking" novalidate>
       <h2>Booking Form</h2>
       <p>Fields marked <span class="required">*</span> are required.</p>
       <div class="form-grid">
@@ -53,14 +53,14 @@
         <div class="form-field"><label for="startTime">Start time <span class="required">*</span></label><input id="startTime" name="startTime" type="time" required><span class="field-error" id="startTimeError"></span></div>
         <div class="form-field"><label for="endTime">End time <span class="required">*</span></label><input id="endTime" name="endTime" type="time" required><span class="field-error" id="endTimeError"></span></div>
       </div>
-      <div class="form-actions"><button class="button primary" type="submit">Check / Submit Booking</button><button class="button secondary" type="reset">Clear Form</button></div>
+      <div class="form-actions"><button class="button primary" type="submit">Submit Booking</button><button class="button secondary" type="button" id="checkAvailability">Check Availability</button><button class="button secondary" type="reset">Clear Form</button></div>
       <div class="feedback" id="bookingFeedback" role="status" aria-live="polite"></div>
     </form>
   </div></section>
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><strong>UH Sugar Land Student Center</strong><br><span>Front-end course project · <span class="current-year"></span></span></div>
+    <div><strong>UH Sugar Land Student Center</strong><br><span>CIS 2336 course project · <span class="current-year"></span></span></div>
     <nav class="footer-nav" aria-label="Footer navigation"><a href="index.html">Home</a><a href="FAQ.html">FAQ</a><a href="roombooking.html">Room Booking</a><a href="reference.html">References</a></nav>
   </div>
 </footer>

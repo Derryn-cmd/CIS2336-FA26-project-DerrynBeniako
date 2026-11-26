@@ -2,65 +2,54 @@
 
 **Student:** Derryn Danso Beniako  
 **Course:** CIS 2336  
-**Phase:** Front-End Implementation
+**Phase:** Backend implementation and frontend integration
 
-## Project purpose
+## Purpose
+The website provides a homepage, five FAQs, developer contact, references, and a booking form for five study rooms. Express serves the existing frontend and handles availability and reservations.
 
-This project implements the front-end portion of a proposed UH Sugar Land Student Center website. The interface is designed for students who need fast access to room-booking information, five practical FAQs, and clear student-center information.
+## Setup and execution
+Install Node.js (18 or newer) and npm. Open the repository folder in VS Code and run:
 
-## Front-end requirements implemented
-
-- Responsive homepage with a dynamic JavaScript navigation menu
-- Developer Contact section with student name and UH email
-- FAQ page with five JavaScript collapsible items
-- Room Booking page with five rooms
-- Client-side validation for name, UH email, room, date, start time, and end time
-- Clear availability note explaining that final room availability will be handled by the backend phase
-- References page containing sources, image credit, course references, and AI-assistance prompts
-- Original local SVG multimedia illustration
-- Responsive CSS based on the Phase 1 UH-inspired palette
-
-## Project structure
-
-```text
-CIS2336-FA26-project-DerrynBeniako/
-├── frontend/
-│   ├── index.html
-│   ├── FAQ.html
-│   ├── roombooking.html
-│   ├── reference.html
-│   ├── styles.css
-│   ├── script.js
-│   └── student-center.svg
-├── backend/
-│   └── app.js
-├── .gitignore
-└── README.md
+```sh
+cd backend
+npm install
+npm start
 ```
 
-## How to test the front end
+Open http://localhost:3000 in a browser. Do not use Live Server for booking tests: the Express server serves both the frontend and backend. Stop the server with Ctrl+C. `npm install` generates `package-lock.json`; commit it, but never commit `node_modules`.
 
-### Option 1: VS Code Live Server
+## Structure
+- `frontend/`: HTML, CSS, navigation, FAQ, booking form and references; `booking-result.js` displays server feedback.
+- `backend/app.js`: Express configuration, parsers, static files and error handling.
+- `backend/routes/bookingRoutes.js`: GET and POST routes.
+- `backend/controllers/bookingController.js`: availability responses, booking processing and result pages.
+- `backend/middleware/bookingValidation.js`: server-side validation and availability checks.
+- `backend/models/bookings.js`: temporary JavaScript object holding reservations for five rooms.
+- `backend/views/`: confirmation and decline pages.
+- `backend/test/`: automated validation and conflict tests.
 
-1. Open the project folder in VS Code.
-2. Open `frontend/index.html`.
-3. Use **Go Live** / Live Server.
-4. Test the navigation links, mobile menu, FAQ accordions, and booking-form validation.
+## Routes
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/` | Homepage |
+| GET | `/api/availability` | Check room, date, startTime, endTime; returns JSON |
+| POST | `/booking` | Validate name, email, room, date, startTime, endTime; save if available and redirect with HTTP 303 |
+| GET | `/booking/confirmation?id=...` | Serve confirmation page |
+| GET | `/booking/decline?id=...` | Serve decline page |
+| GET | `/api/booking-result?id=...` | Retrieve result message |
 
-### Option 2: Open directly in a browser
+## Validation and storage
+Names must contain 2–100 characters. Emails must use uh.edu or a subdomain. Room must be one of the five listed rooms. Dates must be real calendar dates and cannot precede today's Houston date. Times must be valid and end after start. Reservations for the same room and date cannot overlap; adjacent times and different rooms are allowed. A GET availability check does not reserve anything. POST checks again before saving. Reservations and result messages are held in memory and cleared on restart. No database is required; names and emails are validated but not retained.
 
-Open `frontend/index.html` in a web browser. All current front-end files use relative paths and work without a backend server.
+## Testing
+Run `npm test` from `backend/` for automated model and middleware tests. For browser integration testing, start the server and:
+1. Open Room Booking. Choose a future date, Study Room A, 10:00–11:00. Check availability; expect available.
+2. Enter a name and valid UH email, submit; expect confirmation.
+3. Repeat the same reservation; expect decline. Check availability again; expect unavailable.
+4. Try 10:30–11:30 in the same room; expect unavailable. Try 11:00–12:00 or a different room; expect available.
+5. Try empty fields, non-UH email, past date, and reversed times; expect validation feedback.
+6. Verify home, FAQ, mobile menu, references and return links still work.
+7. Restart the server; confirm previously reserved times are available again.
 
-## Front-end test checklist
-
-- Resize the browser to confirm the navigation collapses into a menu on smaller screens.
-- Open and close all five FAQ items.
-- Submit an empty booking form and verify validation messages appear.
-- Enter a non-UH email and verify the email validation message appears.
-- Enter an end time earlier than the start time and verify the time validation message appears.
-- Complete valid fields and verify the front-end confirmation message appears.
-- Navigate among Home, FAQ, Room Booking, and References using both header and footer links.
-
-## Backend status
-
-The backend file remains a starter placeholder for the next project phase. Node.js/Express availability checking and GET/POST request handling will be implemented during the server-side development phase.
+## Development and transparency
+The references page records Phase 2 AI examples and the Phase 3 AI assistance based on uploaded assignment screenshots and project ZIP. Review that record and add any additional actual prompts used. Use Git to commit real implementation, integration, documentation and testing milestones. The server is a course prototype, not a live UH reservation service.
