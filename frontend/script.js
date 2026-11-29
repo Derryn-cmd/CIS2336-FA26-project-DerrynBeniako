@@ -106,11 +106,53 @@ function setupBookingForm() {
     // Valid forms continue to the server using a normal POST request.
   });
 
+ 
   document.getElementById("checkAvailability").addEventListener("click", async function () {
+    clearErrors();
+
+    var room = document.getElementById("room").value;
+    var date = document.getElementById("date").value;
+    var startTime = document.getElementById("startTime").value;
+    var endTime = document.getElementById("endTime").value;
+    var valid = true;
+
+    if (room === "") {
+      showError("room", "Choose one of the five rooms.");
+      valid = false;
+    }
+
+    if (date === "") {
+      showError("date", "Choose a reservation date.");
+      valid = false;
+    } else if (date < dateInput.min) {
+      showError("date", "Choose a date that is not in the past.");
+      valid = false;
+    }
+
+    if (startTime === "") {
+      showError("startTime", "Choose a start time.");
+      valid = false;
+    }
+
+    if (endTime === "") {
+      showError("endTime", "Choose an end time.");
+      valid = false;
+    } else if (startTime !== "" && endTime <= startTime) {
+      showError("endTime", "End time must be later than start time.");
+      valid = false;
+    }
+
+    if (!valid) {
+      showFeedback("Please correct the highlighted fields before checking availability.", "error");
+      return;
+    }
+
     var query = new URLSearchParams();
-    ["room", "date", "startTime", "endTime"].forEach(function (field) {
-      query.set(field, document.getElementById(field).value);
-    });
+    query.set("room", room);
+    query.set("date", date);
+    query.set("startTime", startTime);
+    query.set("endTime", endTime);
+
     try {
       var response = await fetch("/api/availability?" + query.toString());
       var result = await response.json();
@@ -119,6 +161,7 @@ function setupBookingForm() {
       showFeedback("Cannot reach the booking server. Start the Node.js server and try again.", "error");
     }
   });
+
 
   form.addEventListener("reset", function () {
     window.setTimeout(function () {

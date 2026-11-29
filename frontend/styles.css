@@ -297,3 +297,37 @@ input:focus, select:focus, textarea:focus { outline: 3px solid rgba(200,16,46,0.
   .brand-text { font-size: 0.94rem; }
   .hero-actions .button { width: 100%; }
 }
+/* Phase 4 mobile responsiveness fix */
+@media (max-width: 600px) {
+  .brand {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand-mark,
+  .nav-toggle {
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .reference-section {
+    overflow-wrap: anywhere;
+  }
+
+  .room-grid,
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-field {
+    min-width: 0;
+  }
+}

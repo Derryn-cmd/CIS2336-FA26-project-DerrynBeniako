@@ -53,3 +53,29 @@ Run `npm test` from `backend/` for automated model and middleware tests. For bro
 
 ## Development and transparency
 The references page records Phase 2 AI examples and the Phase 3 AI assistance based on uploaded assignment screenshots and project ZIP. Review that record and add any additional actual prompts used. Use Git to commit real implementation, integration, documentation and testing milestones. The server is a course prototype, not a live UH reservation service.
+
+
+## Phase 4: Final Implementation and Updates
+
+The frontend and backend were integrated and tested to ensure
+that the website functions correctly.
+
+### Final Improvements
+- Improved mobile responsiveness and navigation layout.
+- Fixed outdated validation messages remaining on the booking form.
+- Improved error messages for invalid reservation times.
+- Added client-side validation before checking room availability.
+
+### Final Testing Results
+- All three automated backend tests passed.
+- All five FAQ items expand and collapse correctly.
+- All navigation and reference links work correctly.
+- All five study rooms were tested for availability.
+- Successful, duplicate, and overlapping reservations were tested.
+- Invalid emails, past dates, empty fields, and invalid times were tested.
+- The Clear Form button resets the form and feedback messages.
+- Reservations are cleared when the server restarts.
+- Mobile responsiveness was tested.
+- No unexpected browser console errors were observed.
+
+The identified issues were corrected and retested successfully.
